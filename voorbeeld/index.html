@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mijn flashcardtrainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Mijn flashcardtrainer</h1>
+  <p>Klik op de kaart om het antwoord te bekijken.</p>
+
+  <div class="kaart" onclick="draaiKaartOm()">
+    <div class="kaart-binnenkant">
+      <div class="kaart-voorkant">
+        <h2>Vraag</h2>
+        <p id="vraag">Hier komt de vraag</p>
+      </div>
+      <div class="kaart-achterkant">
+        <h2>Antwoord</h2>
+        <p id="antwoord">Hier komt het antwoord</p>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="toonVolgendeKaart()">Volgende kaart</button>
+  <button onclick="downloadKaarten()">Download mijn kaarten</button>
+
+  <section class="nieuwe-kaart">
+    <h2>Maak een nieuwe kaart</h2>
+    <label for="nieuwe-vraag">Vraag</label>
+    <input id="nieuwe-vraag" type="text">
+    <label for="nieuw-antwoord">Antwoord</label>
+    <input id="nieuw-antwoord" type="text">
+    <button onclick="voegKaartToe()">Kaart toevoegen</button>
+    <label for="kaartbestand">Kies een kaartbestand</label>
+    <input id="kaartbestand" type="file" accept=".json" onchange="uploadKaarten(event)">
+    <p id="melding"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

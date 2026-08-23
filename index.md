@@ -338,13 +338,25 @@ function toonVolgendeKaart() {
     huidigKaartnummer = 0;
   }
 
-  document.querySelector(".kaart").classList.remove("omgedraaid");
-  toonHuidigeKaart();
+  const kaart = document.querySelector(".kaart");
+
+  if (kaart.classList.contains("omgedraaid")) {
+    const binnenkant = document.querySelector(".kaart-binnenkant");
+    binnenkant.addEventListener("transitionend", toonHuidigeKaart, {
+      once: true
+    });
+    kaart.classList.remove("omgedraaid");
+  } else {
+    toonHuidigeKaart();
+  }
 }
 ```
 
 De functie telt één op bij het kaartnummer. Na de laatste kaart begint hij weer
-bij de eerste.
+bij de eerste. Als het antwoord zichtbaar is, wacht JavaScript op
+`transitionend`: het einde van de draai. Pas daarna komen de teksten van de
+volgende kaart in beeld. Met `once: true` wacht de browser maar één keer op het
+einde van deze draai.
 
 Test de knop. Zie je alle vragen langskomen?
 
@@ -499,11 +511,33 @@ Is je nieuwe kaart er nog? Dan werkt het geheugen van je trainer.
 ## Extra uitdaging: kaarten downloaden
 
 Met deze uitbreiding kun je jouw kaarten meenemen naar een andere computer.
-Maak eerst in `index.html` een knop:
+Maak eerst in `index.html`, onder het formulier voor een nieuwe kaart, een
+tweede paneel:
 
 ```html
-<button onclick="downloadKaarten()">Download mijn kaarten</button>
+<section class="bestandskaart">
+  <h2>Kaarten bewaren en meenemen</h2>
+  <p>Download jouw kaarten als een bestand.</p>
+  <button onclick="downloadKaarten()">Download mijn kaarten</button>
+  <p id="bestandsmelding"></p>
+</section>
 ```
+
+Zoek in `style.css` deze regel op:
+
+```css
+.nieuwe-kaart {
+```
+
+en verander hem in:
+
+```css
+.nieuwe-kaart,
+.bestandskaart {
+```
+
+Het nieuwe paneel krijgt daardoor dezelfde witte achtergrond en afgeronde
+hoeken als het formulier.
 
 Zet deze functie in `script.js`:
 
@@ -517,6 +551,8 @@ function downloadKaarten() {
   link.download = "mijn-flashcards.json";
   link.click();
   URL.revokeObjectURL(link.href);
+  document.querySelector("#bestandsmelding").textContent =
+    "Je kaarten zijn gedownload.";
 }
 ```
 
@@ -528,16 +564,24 @@ codeprogramma. Herken je jouw vragen en antwoorden?
 
 ## Extra uitdaging: kaarten inladen
 
-Zet deze bestandskiezer in `index.html`:
+Vervang het paneel `.bestandskaart` in `index.html` door deze uitgebreidere
+versie:
 
 ```html
-<label for="kaartbestand">Kies een kaartbestand</label>
-<input
-  id="kaartbestand"
-  type="file"
-  accept=".json"
-  onchange="uploadKaarten(event)"
->
+<section class="bestandskaart">
+  <h2>Kaarten bewaren en meenemen</h2>
+  <p>Download jouw kaarten als een bestand.</p>
+  <button onclick="downloadKaarten()">Download mijn kaarten</button>
+
+  <label for="kaartbestand">Kies een kaartbestand</label>
+  <input
+    id="kaartbestand"
+    type="file"
+    accept=".json"
+    onchange="uploadKaarten(event)"
+  >
+  <p id="bestandsmelding"></p>
+</section>
 ```
 
 Voeg daarna deze functie toe aan `script.js`:
@@ -558,7 +602,7 @@ function uploadKaarten(event) {
     huidigKaartnummer = 0;
     bewaarKaarten();
     toonHuidigeKaart();
-    document.querySelector("#melding").textContent =
+    document.querySelector("#bestandsmelding").textContent =
       "Je kaarten zijn ingeladen.";
   });
 

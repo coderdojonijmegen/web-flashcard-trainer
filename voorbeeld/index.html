@@ -24,7 +24,6 @@
   </div>
 
   <button onclick="toonVolgendeKaart()">Volgende kaart</button>
-  <button onclick="downloadKaarten()">Download mijn kaarten</button>
 
   <section class="nieuwe-kaart">
     <h2>Maak een nieuwe kaart</h2>
@@ -33,9 +32,16 @@
     <label for="nieuw-antwoord">Antwoord</label>
     <input id="nieuw-antwoord" type="text">
     <button onclick="voegKaartToe()">Kaart toevoegen</button>
+    <p id="melding"></p>
+  </section>
+
+  <section class="bestandskaart">
+    <h2>Kaarten bewaren en meenemen</h2>
+    <p>Download jouw kaarten als een bestand.</p>
+    <button onclick="downloadKaarten()">Download mijn kaarten</button>
     <label for="kaartbestand">Kies een kaartbestand</label>
     <input id="kaartbestand" type="file" accept=".json" onchange="uploadKaarten(event)">
-    <p id="melding"></p>
+    <p id="bestandsmelding"></p>
   </section>
 
   <script src="script.js"></script>

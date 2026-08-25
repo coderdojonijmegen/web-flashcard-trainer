@@ -34,8 +34,9 @@ Werk rustig van boven naar beneden. Test je website na iedere stap.
 
 ## Wat heb je nodig?
 
-- Een computer met een browser, bijvoorbeeld Firefox, Chrome of Edge.
-- Een programma om code te schrijven, bijvoorbeeld Visual Studio Code.
+Een computer met een browser, bijvoorbeeld Firefox, Chrome of Edge.
+
+{{< include file="/installatie/visual-studio-code" >}}
 
 Maak een nieuwe map met de naam `flashcards`. Maak daarin deze drie bestanden:
 
@@ -48,6 +49,9 @@ flashcards
 
 > **Let op:** controleer goed of de namen precies hetzelfde zijn. `style.css.txt`
 > is bijvoorbeeld niet hetzelfde als `style.css`.
+
+Open daarna de map `flashcards` in Visual Studio Code zoals hierboven is
+uitgelegd. Maak de drie bestanden met de knop **New File**.
 
 ## Stap 1: de pagina maken met HTML
 
@@ -86,8 +90,12 @@ code erin:
 </html>
 ```
 
-Open `index.html` in de browser. Je ziet nu tekst, maar het lijkt nog niet op
-een echte kaart. Dat veranderen we met CSS.
+Bewaar `index.html` en open het bestand daarna vanuit de map `flashcards` in de
+browser. Je ziet nu tekst, maar het lijkt nog niet op een echte kaart. Dat
+veranderen we met CSS.
+
+Na een wijziging bewaar je het bestand in VS Code en vernieuw je de pagina in
+de browser. Zo controleer je steeds wat jouw code doet.
 
 ## Stap 2: de kaart opmaken met CSS
 

@@ -283,21 +283,6 @@ toonHuidigeKaart();
 De rechte haken `[` en `]` maken een lijst. Ieder onderdeel van de lijst bevat
 een `vraag` en een `antwoord`.
 
-JavaScript zoekt straks de juiste teksten op met een `id`. Verander in
-`index.html` de twee teksten in:
-
-```html
-<p id="vraag">Hier komt de vraag</p>
-```
-
-en:
-
-```html
-<p id="antwoord">Hier komt het antwoord</p>
-```
-
-Vernieuw de pagina. De eerste vraag uit JavaScript staat nu op de kaart.
-
 ### Maak een eigen kaart
 
 Verander één van de vragen en antwoorden. Of zet voor de laatste `];` een extra
@@ -310,7 +295,37 @@ kaart. Vergeet de komma na de vorige kaart niet:
   }
 ```
 
+Vernieuw de pagina. De eerste vraag uit JavaScript staat nu op de kaart.
+
+We kunnen de nieuwe kaarten nog niet bekijken. Daarvoor moeten we eerst door naar stap 6.
+
+
 ## Stap 6: naar de volgende kaart
+
+JavaScript zoekt straks de teksten op met een `id`. Verander in
+`index.html` het volgende:
+
+```html
+<p>Wat is de hoofdstad van Frankrijk?</p>
+```
+
+wordt:
+
+```html
+<p id="vraag">Hier komt de vraag</p>
+```
+
+en:
+
+```html
+<p>Parijs</p>
+```
+
+wordt:
+
+```html
+<p id="antwoord">Hier komt het antwoord</p>
+```
 
 Zet in `index.html`, direct onder de kaart, een knop:
 

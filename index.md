@@ -662,3 +662,6 @@ Je hebt een website gebouwd met drie talen:
 
 Je kunt de trainer vullen met Engelse woorden, tafels, topografie of iets
 anders dat jij wilt oefenen.
+
+## Licentie
+Deze instructies worden, net als alle andere instructies van CoderDojo Nijmegen, aangeboden onder een [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Licentie](http://creativecommons.org/licenses/by-nc-sa/4.0/).

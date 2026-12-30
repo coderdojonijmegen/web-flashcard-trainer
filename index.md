@@ -5,6 +5,7 @@ draft: false
 toc: true
 headercolor: "teal-background"
 onderwerp: Webdevelopment
+banner: "imgs/flashcard-banner.png"
 ---
 
 Met flashcards kun je woorden, sommen en andere dingen oefenen. Op de voorkant
